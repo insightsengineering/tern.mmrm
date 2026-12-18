@@ -24,12 +24,13 @@ in \code{data}:
 \item \code{response}: the response variable.
 \item \code{covariates}: the additional covariate terms (might also include interactions).
 \item \code{id}: the subject ID variable.
-\item \code{arm}: the treatment group variable (factor).
+\item \code{arm}: the treatment group variable (factor with at least two levels).
+For single-arm data, do not specify \code{arm} (omit it or set it to \code{NULL}).
 \item \code{visit}: the visit variable (factor).
 \item \code{weights}: optional weights variable (if \code{NULL} or omitted then no weights will be used).
 }
 
-Note that the main effects and interaction of \code{arm} and \code{visit} are by default
+Note that, if \code{arm} is specified, the main effects and interaction of \code{arm} and \code{visit} are by default
 included in the model.}
 
 \item{data}{(\code{data.frame})\cr with all the variables specified in

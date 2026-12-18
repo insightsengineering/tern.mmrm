@@ -100,7 +100,15 @@ h_assert_data <- function(vars, data) {
   data_complete <- droplevels(data_complete_regressors[has_complete_response, , drop = FALSE])
 
   if (!is.null(vars$arm)) {
-    assert_factor(data_complete_regressors[[vars$arm]], min.levels = 2L)
+    arm_values <- data_complete_regressors[[vars$arm]]
+    if (length(unique(arm_values)) < 2L) {
+      stop(paste0(
+        "The `arm` variable `", vars$arm, "` has fewer than two levels in the data. ",
+        "For single-arm data, do not specify `arm` in `vars` ",
+        "(omit it or set `arm = NULL`)."
+      ))
+    }
+    assert_factor(arm_values, min.levels = 2L)
     assert_factor(
       data_complete[[vars$arm]],
       levels = levels(data_complete_regressors[[vars$arm]])

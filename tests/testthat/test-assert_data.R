@@ -231,3 +231,22 @@ test_that("h_assert_data fails if a variable is not included in `data`", {
     expect_error(h_assert_data(vars, mmrm_test_data))
   }
 })
+
+test_that("h_assert_data hints not to specify `arm` for single-arm data", {
+  vars <- list(visit = "AVISIT", id = "MYID", response = "RSP", arm = "TRT")
+  data <- data.frame(
+    MYID = as.character(c(1, 1, 2, 2, 3, 3)),
+    AVISIT = factor(c(1, 2, 1, 2, 1, 2)),
+    TRT = factor(rep("A", 6)),
+    RSP = c(25.3245, 234.34, 5.1, 35.2, 24.24, 346.32)
+  )
+  expect_error(
+    h_assert_data(vars, data),
+    paste(
+      "The `arm` variable `TRT` has fewer than two levels in the data.",
+      "For single-arm data, do not specify `arm` in `vars`",
+      "(omit it or set `arm = NULL`)."
+    ),
+    fixed = TRUE
+  )
+})
