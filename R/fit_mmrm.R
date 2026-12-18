@@ -34,11 +34,12 @@ h_get_diagnostics <- function(fit) {
 #'   - `response`: the response variable.
 #'   - `covariates`: the additional covariate terms (might also include interactions).
 #'   - `id`: the subject ID variable.
-#'   - `arm`: the treatment group variable (factor).
+#'   - `arm`: the treatment group variable (factor with at least two levels).
+#'     For single-arm data, do not specify `arm` (omit it or set it to `NULL`).
 #'   - `visit`: the visit variable (factor).
 #'   - `weights`: optional weights variable (if `NULL` or omitted then no weights will be used).
 #'
-#'   Note that the main effects and interaction of `arm` and `visit` are by default
+#'   Note that, if `arm` is specified, the main effects and interaction of `arm` and `visit` are by default
 #'   included in the model.
 #' @param data (`data.frame`)\cr with all the variables specified in
 #'   `vars`. Records with missing values in any independent variables

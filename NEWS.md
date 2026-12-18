@@ -2,6 +2,8 @@
 
 ### Miscellaneous
 
+* Clarified in the `fit_mmrm()` documentation that `arm` should not be specified
+  for single-arm data, and improved the corresponding error message (#153).
 * `rtables` upversioning.
 * Replaced the `magrittr` pipe (`%>%`) with the native R pipe (`|>`) throughout, and removed the `magrittr` dependency. The package now requires R >= 4.1.
 
