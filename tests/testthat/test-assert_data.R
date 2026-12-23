@@ -174,6 +174,17 @@ test_that("h_assert_data works with interaction terms in `covariates`", {
   expect_silent(h_assert_data(vars, mmrm_test_data))
 })
 
+test_that("h_assert_data works with spaces in interaction terms in `covariates`", {
+  vars <- list(
+    response = "FEV1",
+    covariates = c("ARMCD * FEV1_BL", "SEX", "FEV1_BL : ARMCD"),
+    id = "USUBJID",
+    arm = "ARMCD",
+    visit = "AVISIT"
+  )
+  expect_silent(h_assert_data(vars, mmrm_test_data))
+})
+
 test_that("h_assert_data works when there are missing values", {
   set.seed(123)
   data <- mmrm_test_data |>
